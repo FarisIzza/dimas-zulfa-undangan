@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2F3E34">
+  <title>The Wedding of Dimas &amp; Zulfa</title>
+  <meta name="description" content="Minggu, 14 Februari 2027 • Bandung — Mohon doa restu &amp; konfirmasi kehadiran.">
+
+  <!-- Open Graph / WhatsApp Link Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Wedding of Dimas &amp; Zulfa">
+  <meta property="og:description" content="Minggu, 14 Februari 2027 • Bandung — Mohon doa restu &amp; konfirmasi kehadiran.">
+  <!-- Ganti URL di bawah dengan link HTTPS foto prewedding asli ukuran 1200x630 px agar thumbnail muncul di WhatsApp -->
+  <meta property="og:image" content="https://example.com/assets/og-dimas-zulfa-1200x630.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Wedding of Dimas &amp; Zulfa">
+  <meta name="twitter:description" content="Minggu, 14 Februari 2027 • Bandung — Mohon doa restu &amp; konfirmasi kehadiran.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/invitation.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Floating Ambient Music Toggle -->
+    <button id="audioToggleBtn" class="audio-fab" type="button" aria-label="Putar atau hentikan musik latar" hidden>
+      <svg id="audioIconOn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+      </svg>
+      <svg id="audioIconOff" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" hidden>
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+        <line x1="3" y1="3" x2="21" y2="21"></line>
+      </svg>
+    </button>
+
+    <!-- COVER SCREEN (100dvh) -->
+    <section id="coverScreen" class="cover-screen" aria-label="Sampul Undangan">
+      <div>
+        <div class="cover-arch-wrap">
+          <img id="coverArchImg" class="cover-arch-photo" src="assets/svg/arch-botanical.svg" alt="Ornamen lengkung pernikahan Dimas dan Zulfa">
+          <div id="coverMonogram" class="cover-monogram">D&amp;Z</div>
+        </div>
+        <p class="cover-kicker">The Wedding of</p>
+        <h1 id="coverCoupleTitle" class="cover-couple">Dimas &amp; Zulfa</h1>
+        <p id="coverDate" class="cover-date">Minggu, 14 Februari 2027</p>
+      </div>
+
+      <div>
+        <div class="cover-recipient">
+          <p class="cover-recipient-label">Kepada Yth.</p>
+          <p id="coverGuestName" class="cover-recipient-name">Bapak/Ibu/Saudara/i</p>
+          <span id="coverGuestBadge" class="pill pill-sage">Kuota 2 Tamu</span>
+        </div>
+        <button id="openInvitationBtn" class="btn btn-primary btn-block" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <polyline points="3 7 12 13 21 7"></polyline>
+          </svg>
+          Buka Undangan
+        </button>
+      </div>
+    </section>
+
+    <!-- MAIN INVITATION CONTENT -->
+    <main id="invitationMain" class="inv-main" hidden>
+      <!-- 1. BERANDA: Salam, Kutipan & Profil Mempelai -->
+      <section id="sec-home" class="inv-section hero-greeting">
+        <p class="hero-script">Save the Date</p>
+        <h2 id="heroCoupleTitle" class="hero-names">Dimas &amp; Zulfa</h2>
+        <p id="heroDateShort" class="cover-date">14 . 02 . 2027</p>
+
+        <div class="quote-card">
+          <p id="quoteText" class="quote-text"></p>
+          <p id="quoteSource" class="quote-source"></p>
+        </div>
+
+        <div class="ornament-divider" aria-hidden="true"><span></span></div>
+
+        <div class="couple-stack">
+          <article class="person-card">
+            <div class="person-frame">
+              <img id="groomImg" src="assets/svg/couple-groom.svg" alt="Dimas Pratama Putra" loading="lazy">
+            </div>
+            <p class="person-role">Mempelai Pria</p>
+            <h3 id="groomFull" class="person-name">Dimas Pratama Putra, S.T.</h3>
+            <p id="groomParents" class="person-parents"></p>
+          </article>
+
+          <div class="couple-amp" aria-hidden="true">&amp;</div>
+
+          <article class="person-card">
+            <div class="person-frame">
+              <img id="brideImg" src="assets/svg/couple-bride.svg" alt="Zulfa Amalia Putri" loading="lazy">
+            </div>
+            <p class="person-role">Mempelai Wanita</p>
+            <h3 id="brideFull" class="person-name">Zulfa Amalia Putri, S.Psi.</h3>
+            <p id="brideParents" class="person-parents"></p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2. COUNTDOWN & KALENDER -->
+      <section id="sec-countdown" class="inv-section inv-section--dark">
+        <div class="section-header">
+          <p class="section-eyebrow">Menuju Hari Bahagia</p>
+          <h2 class="section-title">Hitung Mundur</h2>
+          <p id="cdDateDisplay" class="section-subtitle"></p>
+        </div>
+
+        <div id="countdownGrid" class="countdown-grid">
+          <div class="cd-box"><span id="cdDays" class="cd-num">00</span><span class="cd-label">Hari</span></div>
+          <div class="cd-box"><span id="cdHours" class="cd-num">00</span><span class="cd-label">Jam</span></div>
+          <div class="cd-box"><span id="cdMinutes" class="cd-num">00</span><span class="cd-label">Menit</span></div>
+          <div class="cd-box"><span id="cdSeconds" class="cd-num">00</span><span class="cd-label">Detik</span></div>
+        </div>
+
+        <div id="countdownLiveBanner" class="cd-state-banner" hidden>
+          <h3>Acara Sedang Berlangsung</h3>
+          <p>Silakan tunjukkan E-Pass QR Code Anda di meja registrasi kedatangan.</p>
+        </div>
+
+        <div id="countdownEndedBanner" class="cd-state-banner" hidden>
+          <h3>Terima Kasih Telah Hadir</h3>
+          <p>Doa restu dan kehadiran Anda merupakan anugerah terindah bagi kami.</p>
+        </div>
+
+        <div class="calendar-actions">
+          <button id="downloadIcsBtn" class="btn btn-outline" type="button">Simpan (.ics)</button>
+          <a id="gcalLink" class="btn btn-outline" href="#" target="_blank" rel="noopener noreferrer">Google Calendar</a>
+        </div>
+      </section>
+
+      <!-- 3. JADWAL & LOKASI -->
+      <section id="sec-location" class="inv-section inv-section--alt">
+        <div class="section-header">
+          <p class="section-eyebrow">Waktu &amp; Tempat</p>
+          <h2 class="section-title">Rangkaian Acara</h2>
+          <p class="section-subtitle">Merupakan kehormatan bagi kami apabila Anda berkenan hadir tepat sesuai sesi undangan.</p>
+        </div>
+
+        <div id="scheduleList" class="schedule-list"></div>
+
+        <div class="venue-box">
+          <p class="section-eyebrow">Lokasi Acara</p>
+          <h3 id="venueName" class="venue-name"></h3>
+          <p id="venueAddress" class="venue-address"></p>
+          <p id="venueLandmark" class="venue-landmark"></p>
+          <div class="venue-actions">
+            <a id="mapsLinkBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">Buka Maps</a>
+            <button id="copyAddressBtn" class="btn btn-outline" type="button">Salin Alamat</button>
+          </div>
+        </div>
+
+        <div class="dresscode-card">
+          <p class="dresscode-title">Panduan Warna Busana (Dress Code)</p>
+          <div id="dressCodeSwatches" class="swatch-row"></div>
+        </div>
+      </section>
+
+      <!-- 4. RSVP & E-PASS QR CODE -->
+      <section id="sec-rsvp" class="inv-section">
+        <div class="section-header">
+          <p class="section-eyebrow">Konfirmasi Kehadiran</p>
+          <h2 class="section-title">RSVP &amp; E-Pass QR</h2>
+          <p class="section-subtitle">Isi konfirmasi di bawah untuk mendapatkan tiket QR Code check-in &amp; suvenir.</p>
+        </div>
+
+        <div id="rsvpFormCard" class="rsvp-card">
+          <div class="rsvp-guest-banner">
+            <span id="rsvpGuestDisplay" class="rsvp-guest-name">Bapak/Ibu/Saudara/i</span>
+            <span id="rsvpSessionBadge" class="pill pill-gold">Kuota 2 Tamu</span>
+          </div>
+
+          <form id="rsvpForm" novalidate>
+            <div class="choice-grid" role="group" aria-label="Pilih status kehadiran">
+              <button type="button" class="choice-chip is-selected" data-status="Hadir">✓ Hadir</button>
+              <button type="button" class="choice-chip" data-status="Berhalangan">✕ Berhalangan</button>
+            </div>
+
+            <div id="attendeeStepperWrap" class="stepper-wrap">
+              <div>
+                <strong>Jumlah Tamu Hadir</strong>
+                <p id="quotaHintText" class="field-hint">Maksimal sesuai kuota undangan (2 orang)</p>
+              </div>
+              <div class="stepper-controls">
+                <button id="qtyMinusBtn" class="stepper-btn" type="button" aria-label="Kurangi jumlah tamu">−</button>
+                <span id="qtyValue" class="stepper-val">1</span>
+                <button id="qtyPlusBtn" class="stepper-btn" type="button" aria-label="Tambah jumlah tamu">+</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="rsvpNoteInput">Catatan / Pesan Singkat (Opsional)</label>
+              <textarea id="rsvpNoteInput" class="textarea" rows="2" placeholder="Misal: InsyaAllah hadir bersama pasangan"></textarea>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit" style="margin-top:16px">Kirim Konfirmasi &amp; Buat QR</button>
+          </form>
+        </div>
+
+        <div id="epassContainer" class="epass-card" hidden>
+          <div class="epass-top">
+            <p class="epass-brand">E-Pass Check-In &amp; Suvenir</p>
+            <h3 id="epassCoupleTitle" class="epass-title">Dimas &amp; Zulfa</h3>
+          </div>
+          <div class="epass-tear" aria-hidden="true"></div>
+          <div class="epass-body">
+            <div class="qr-quiet-box">
+              <canvas id="epassQrCanvas" width="240" height="240" aria-label="QR Code E-Pass Tamu"></canvas>
+            </div>
+            <p id="epassGuestName" class="epass-guest"></p>
+            <div class="epass-meta">
+              <span id="epassSessionPill" class="pill pill-gold"></span>
+              <span id="epassQtyPill" class="pill pill-sage"></span>
+            </div>
+            <p id="epassCodeText" class="epass-code"></p>
+            <div class="epass-actions">
+              <button id="downloadEpassBtn" class="btn btn-primary btn-block" type="button">Simpan Tiket (PNG)</button>
+              <div class="epass-actions-row">
+                <button id="enlargeEpassBtn" class="btn btn-outline" type="button">Perbesar QR</button>
+                <button id="editRsvpFromPassBtn" class="btn btn-outline" type="button">Ubah RSVP</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="absentContainer" class="rsvp-card absent-box" hidden>
+          <h3>Terima Kasih Kabarnya</h3>
+          <p class="section-subtitle">Mohon doa restunya dari jauh untuk kelancaran acara pernikahan Dimas &amp; Zulfa.</p>
+          <button id="editRsvpFromAbsentBtn" class="btn btn-outline" type="button">Ubah Konfirmasi Kehadiran</button>
+        </div>
+      </section>
+
+      <!-- 5. AMPLOP DIGITAL, QRIS & KADO FISIK -->
+      <section id="sec-gift" class="inv-section inv-section--alt">
+        <div class="section-header">
+          <p class="section-eyebrow">Tanda Kasih</p>
+          <h2 class="section-title">Amplop Digital</h2>
+          <p class="section-subtitle">Doa restu Anda adalah karunia terindah. Apabila berkenan memberi tanda kasih, dapat melalui opsi berikut.</p>
+        </div>
+
+        <div class="tabs-bar" role="tablist" aria-label="Pilihan tanda kasih">
+          <button type="button" class="tab-btn is-active" data-gift-tab="bank" role="tab" aria-selected="true">Transfer Bank</button>
+          <button type="button" class="tab-btn" data-gift-tab="qris" role="tab" aria-selected="false">QRIS</button>
+          <button type="button" class="tab-btn" data-gift-tab="physical" role="tab" aria-selected="false">Kado Fisik</button>
+        </div>
+
+        <div id="giftTabBank" class="bank-list"></div>
+
+        <div id="giftTabQris" class="qris-card" hidden>
+          <span id="qrisSampleBadge" class="sample-badge" hidden>QRIS Contoh / Simulasi — ganti di config/wedding-config.js</span>
+          <h3 id="qrisName" class="qris-title"></h3>
+          <p id="qrisNmid" class="qris-nmid"></p>
+          <div class="qr-quiet-box qr-quiet-box--qris">
+            <canvas id="qrisCanvas" width="240" height="240" aria-label="QR Code QRIS"></canvas>
+            <img id="qrisRealImg" src="" alt="Gambar QRIS asli" hidden>
+          </div>
+          <p class="qris-note">Gunakan tombol simpan atau tekan tahan gambar bila dibuka dari browser WhatsApp.</p>
+          <div class="epass-actions">
+            <button id="downloadQrisBtn" class="btn btn-primary btn-block" type="button">Simpan Gambar QRIS</button>
+            <button id="enlargeQrisBtn" class="btn btn-outline btn-block" type="button">Perbesar QRIS</button>
+          </div>
+        </div>
+
+        <div id="giftTabPhysical" class="gift-address-card" hidden>
+          <p class="section-eyebrow">Pengiriman Kado</p>
+          <h3 id="giftRecipient" class="qris-title"></h3>
+          <p id="giftPhone" class="qris-nmid"></p>
+          <p id="giftAddress" class="venue-address"></p>
+          <button id="copyGiftAddressBtn" class="btn btn-primary btn-block" type="button">Salin Alamat Kado</button>
+        </div>
+      </section>
+
+      <!-- 6. GALERI -->
+      <section id="sec-gallery" class="inv-section">
+        <div class="section-header">
+          <p class="section-eyebrow">Potret &amp; Momen</p>
+          <h2 class="section-title">Galeri Kami</h2>
+        </div>
+        <div id="galleryGrid" class="gallery-grid"></div>
+      </section>
+
+      <!-- 7. BUKU TAMU & UCAPAN -->
+      <section id="sec-wishes" class="inv-section inv-section--alt">
+        <div class="section-header">
+          <p class="section-eyebrow">Buku Tamu</p>
+          <h2 class="section-title">Ucapan &amp; Doa</h2>
+          <p class="section-subtitle">Tinggalkan doa terbaik Anda untuk langkah baru Dimas &amp; Zulfa.</p>
+        </div>
+
+        <form id="wishForm" class="wish-form" novalidate>
+          <div class="field">
+            <label for="wishNameInput">Nama Anda</label>
+            <input id="wishNameInput" class="input" type="text" placeholder="Nama lengkap / keluarga" required>
+          </div>
+          <div class="field">
+            <label for="wishStatusSelect">Status</label>
+            <select id="wishStatusSelect" class="select">
+              <option value="Hadir">Hadir</option>
+              <option value="Berhalangan">Berhalangan</option>
+              <option value="Doa">Kirim Doa</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="wishMessageInput">Ucapan &amp; Doa</label>
+            <textarea id="wishMessageInput" class="textarea" rows="3" placeholder="Tuliskan doa restu untuk kedua mempelai..." required></textarea>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Kirim Ucapan</button>
+        </form>
+
+        <div id="wishList" class="wish-list"></div>
+        <button id="loadMoreWishesBtn" class="btn btn-outline btn-block" type="button" hidden>Muat Lebih Banyak</button>
+        <p class="storage-note">Catatan: Ucapan &amp; RSVP di versi statis ini tersimpan lokal di browser (localStorage) hingga terhubung ke database pusat.</p>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="inv-footer">
+        <p id="footerMonogram" class="footer-monogram">D&amp;Z</p>
+        <p class="footer-copy">Merupakan suatu kehormatan &amp; kebahagiaan apabila Anda berkenan hadir.<br>© 2027 Dimas &amp; Zulfa</p>
+        <a id="footerAdminLink" class="footer-admin-link" href="admin.html" hidden>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+          Kelola Link WA
+        </a>
+      </footer>
+    </main>
+
+    <!-- STICKY BOTTOM NAV BAR -->
+    <nav id="bottomNav" class="bottom-nav" aria-label="Navigasi Undangan" hidden>
+      <a class="bottom-nav-item is-active" href="#sec-home" data-nav="sec-home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path>
+        </svg>
+        <span>Beranda</span>
+      </a>
+      <a class="bottom-nav-item" href="#sec-location" data-nav="sec-location">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        <span>Lokasi</span>
+      </a>
+      <a class="bottom-nav-item" href="#sec-rsvp" data-nav="sec-rsvp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          <path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 17h4v4h-4z"></path>
+        </svg>
+        <span>RSVP / QR</span>
+      </a>
+      <a class="bottom-nav-item" href="#sec-gift" data-nav="sec-gift">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="8" width="18" height="13" rx="2"></rect>
+          <path d="M12 8v13M3 12h18"></path>
+          <path d="M12 8c-1.5-3-5-3-5-1s3.5 1 5 1zm0 0c1.5-3 5-3 5-1s-3.5 1-5 1z"></path>
+        </svg>
+        <span>Amplop</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- QR ENLARGED MODAL (WA In-App Browser Fallback) -->
+  <div id="qrModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle" hidden>
+    <div class="modal-card">
+      <button id="qrModalClose" class="modal-close" type="button" aria-label="Tutup">&times;</button>
+      <h3 id="qrModalTitle" class="section-title">QR Code</h3>
+      <img id="qrModalImg" class="modal-qr-img" src="" alt="QR Code diperbesar">
+      <p id="qrModalMeta" class="field-hint"></p>
+      <div class="modal-tip">Tip Browser WhatsApp: <strong>Tekan tahan gambar QR di atas → Simpan ke Foto / Galeri.</strong></div>
+      <button id="qrModalDownloadBtn" class="btn btn-primary btn-block" type="button">Unduh Gambar PNG</button>
+    </div>
+  </div>
+
+  <!-- GALLERY LIGHTBOX -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau foto galeri" hidden>
+    <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Tutup galeri">&times;</button>
+    <img id="lightboxImg" class="lightbox-img" src="" alt="">
+    <p id="lightboxCaption" class="lightbox-caption"></p>
+    <div class="lightbox-controls">
+      <button id="lightboxPrev" class="lightbox-btn" type="button">← Sebelumnya</button>
+      <button id="lightboxNext" class="lightbox-btn" type="button">Berikutnya →</button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Modular Scripts (classic ordered scripts so file:// & static hosting both work) -->
+  <script src="config/wedding-config.js"></script>
+  <script src="data/sample-data.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/qr-encoder.js"></script>
+  <script src="assets/js/qr-renderer.js"></script>
+  <script src="assets/js/audio.js"></script>
+  <script src="assets/js/calendar.js"></script>
+  <script src="assets/js/countdown.js"></script>
+  <script src="assets/js/guest-app.js"></script>
+</body>
+</html>

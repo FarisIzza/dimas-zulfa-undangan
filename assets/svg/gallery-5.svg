@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 290" fill="none">
+  <defs>
+    <linearGradient id="g_gallery-5_svg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F4EFE8"/>
+      <stop offset="100%" stop-color="#E3DDD0"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="290" fill="url(#g_gallery-5_svg)"/>
+  <rect x="14" y="14" width="372" height="262" stroke="#B89B5E" stroke-width="0.9" opacity="0.55"/>
+
+  <circle cx="158" cy="138" r="56" fill="#2F3E34" fill-opacity="0.14"/>
+  <circle cx="242" cy="138" r="56" fill="#B89B5E" fill-opacity="0.18"/>
+  <circle cx="200" cy="138" r="46" fill="none" stroke="#B89B5E" stroke-width="1.2"/>
+  <text x="200" y="146" text-anchor="middle" fill="#2F3E34" font-family="Georgia, serif" font-size="22" letter-spacing="2">14.02</text>
+  <text x="200" y="226" text-anchor="middle" fill="#5A5246" font-family="Georgia, serif" font-size="11" letter-spacing="4">BANDUNG • 2027</text>
+  <text x="200" y="258" text-anchor="middle" fill="#2F3E34" font-family="Georgia, serif" font-size="12" letter-spacing="3">TWO HEARTS</text>
+
+</svg>

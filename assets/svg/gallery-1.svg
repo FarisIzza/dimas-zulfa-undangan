@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 290" fill="none">
+  <defs>
+    <linearGradient id="g_gallery-1_svg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2EDE3"/>
+      <stop offset="100%" stop-color="#DFE6DC"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="290" fill="url(#g_gallery-1_svg)"/>
+  <rect x="14" y="14" width="372" height="262" stroke="#B89B5E" stroke-width="0.9" opacity="0.55"/>
+
+  <circle cx="200" cy="125" r="76" fill="#FAF8F5" opacity="0.72"/>
+  <circle cx="176" cy="148" r="34" stroke="#B89B5E" stroke-width="6"/>
+  <circle cx="224" cy="148" r="34" stroke="#9E824A" stroke-width="5.5"/>
+  <circle cx="224" cy="114" r="7" fill="#FAF8F5" stroke="#B89B5E" stroke-width="1.5"/>
+  <path d="M102 228 C142 204 258 204 298 228" stroke="#2F3E34" stroke-width="1.1" opacity="0.4"/>
+  <path d="M148 100 L152 108 L160 112 L152 116 L148 124 L144 116 L136 112 L144 108 Z" fill="#B89B5E" opacity="0.7"/>
+  <text x="200" y="258" text-anchor="middle" fill="#4A5248" font-family="Georgia, serif" font-size="12" letter-spacing="3">THE PROMISE</text>
+
+</svg>

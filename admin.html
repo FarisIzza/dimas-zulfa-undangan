@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2F3E34">
+  <title>Generator Link &amp; WhatsApp — Dimas &amp; Zulfa</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <header class="admin-topbar">
+      <div>
+        <p class="admin-brand-eyebrow">Host Workspace</p>
+        <h1 class="admin-brand-title">Generator Link &amp; WhatsApp</h1>
+      </div>
+      <a class="btn btn-outline btn-sm" href="index.html">← Lihat Undangan</a>
+    </header>
+
+    <!-- Pengaturan Base URL -->
+    <section class="admin-card">
+      <div class="field">
+        <label for="baseUrlInput">Alamat Utama Undangan (Base URL)</label>
+        <input id="baseUrlInput" class="input" type="url" placeholder="https://dimas-zulfa.netlify.app/">
+        <p class="field-hint">Otomatis mendeteksi domain saat sudah di-upload online. Tersimpan di browser Anda.</p>
+      </div>
+      <div id="localUrlNotice" class="base-url-notice" hidden>
+        Anda sedang membuka file lokal (<code>file://</code>). Tempel alamat hosting Anda (misal <code>https://dimas-zulfa.netlify.app</code>) agar link bisa dibuka tamu lewat WhatsApp.
+      </div>
+    </section>
+
+    <!-- Tabs -->
+    <div class="admin-tabs" role="tablist">
+      <button type="button" class="admin-tab is-active" data-admin-tab="single" role="tab" aria-selected="true">Buat Satu Undangan</button>
+      <button type="button" class="admin-tab" data-admin-tab="bulk" role="tab" aria-selected="false">Daftar Massal &amp; Tracker</button>
+    </div>
+
+    <!-- TAB 1: SINGLE GENERATOR -->
+    <section id="tabSingle" class="admin-card">
+      <h2 class="admin-card-title">Detail Tamu</h2>
+      <div class="admin-grid-2">
+        <div class="field">
+          <label for="singleGreeting">Sapaan</label>
+          <select id="singleGreeting" class="select">
+            <option value="Bapak/Ibu/Saudara/i">Bapak/Ibu/Saudara/i</option>
+            <option value="Bapak/Ibu">Bapak/Ibu</option>
+            <option value="Mas/Mbak">Mas/Mbak</option>
+            <option value="Kak">Kak</option>
+            <option value="Keluarga Besar">Keluarga Besar</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="singleName">Nama Tamu *</label>
+          <input id="singleName" class="input" type="text" placeholder="Contoh: Budi Santoso">
+        </div>
+        <div class="field">
+          <label for="singlePhone">No. WhatsApp (Opsional)</label>
+          <input id="singlePhone" class="input" type="tel" placeholder="Contoh: 0812-3456-7890">
+          <p id="normalizedPhoneHint" class="field-hint">Otomatis dirapikan ke format 628...</p>
+        </div>
+        <div class="field">
+          <label for="singleSession">Sesi Kehadiran</label>
+          <select id="singleSession" class="select">
+            <option value="0">Semua Sesi</option>
+            <option value="1">Sesi 1 • Akad &amp; Resepsi (08.00 – 12.00)</option>
+            <option value="2" selected>Sesi 2 • Resepsi Siang (13.00 – 15.30)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Kuota Tamu</label>
+          <div class="inline-stepper">
+            <button id="singleQtyMinus" type="button" aria-label="Kurangi kuota">−</button>
+            <span id="singleQtyVal">2</span>
+            <button id="singleQtyPlus" type="button" aria-label="Tambah kuota">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:18px">
+        <div class="tpl-row">
+          <label for="waTemplateInput" style="font-size:13px;font-weight:600">Template Pesan WhatsApp</label>
+          <div class="tpl-chips">
+            <button type="button" class="chip-btn is-active" data-tpl="formal">Formal</button>
+            <button type="button" class="chip-btn" data-tpl="santai">Santai / Teman</button>
+            <button type="button" class="chip-btn" data-tpl="keluarga">Keluarga / Kantor</button>
+            <button id="resetTplBtn" type="button" class="chip-btn">Reset</button>
+          </div>
+        </div>
+        <textarea id="waTemplateInput" class="textarea" rows="8"></textarea>
+        <p class="field-hint">Variabel otomatis: <code>{sapaan}</code> <code>{nama}</code> <code>{sesi}</code> <code>{kuota}</code> <code>{link}</code></p>
+      </div>
+
+      <div class="preview-box">
+        <strong style="font-size:13px">Link Undangan Unik</strong>
+        <div id="singleLinkPreview" class="preview-link-box"></div>
+        <strong style="font-size:13px">Pratinjau Pesan WhatsApp</strong>
+        <div id="singleMsgPreview" class="preview-wa-box"></div>
+
+        <div class="action-grid">
+          <button id="copySingleLinkBtn" class="btn btn-outline btn-sm" type="button">Salin Link</button>
+          <button id="copySingleMsgBtn" class="btn btn-outline btn-sm" type="button">Salin Pesan WA</button>
+          <button id="sendSingleWaBtn" class="btn btn-whatsapp btn-sm" type="button">Kirim via WhatsApp</button>
+          <button id="testSingleGuestBtn" class="btn btn-gold btn-sm" type="button">Uji di Undangan</button>
+          <button id="saveSingleToListBtn" class="btn btn-primary btn-sm" type="button">+ Simpan ke Daftar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: BULK LIST & TRACKER -->
+    <section id="tabBulk" hidden>
+      <div class="admin-card">
+        <h2 class="admin-card-title">Tambah Daftar Tamu Massal / CSV</h2>
+        <div class="admin-grid-2" style="margin-bottom:10px">
+          <div class="field">
+            <label for="bulkDefaultSession">Sesi Default (jika kolom kosong)</label>
+            <select id="bulkDefaultSession" class="select">
+              <option value="0">Semua Sesi</option>
+              <option value="1">Sesi 1 • Akad &amp; Resepsi</option>
+              <option value="2" selected>Sesi 2 • Resepsi Siang</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bulkDefaultQuota">Kuota Default (jika kolom kosong)</label>
+            <input id="bulkDefaultQuota" class="input" type="number" min="1" max="10" value="2">
+          </div>
+        </div>
+        <div class="field">
+          <label for="bulkTextarea">Tempel Daftar (1 baris = 1 tamu)</label>
+          <textarea id="bulkTextarea" class="textarea" rows="4" placeholder="Budi Santoso&#10;Keluarga Besar Hendra, 1, 4, 081234567890&#10;Dina Kartika, 2, 2, +62 857-2211-8899"></textarea>
+          <p class="field-hint">Format bebas: cukup <strong>Nama</strong> saja, atau CSV <strong>Nama, Sesi, Kuota, NoWA</strong>.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+          <button id="addBulkBtn" class="btn btn-primary btn-sm" type="button">+ Tambahkan ke Daftar</button>
+          <button id="loadSampleGuestsBtn" class="btn btn-gold btn-sm" type="button">Muat Contoh Daftar</button>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <div class="progress-head">
+          <span>Progres Pengiriman</span>
+          <span id="progressCountText" class="tabular-nums">0 / 0 Undangan Terkirim</span>
+        </div>
+        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+
+        <div class="toolbar-row">
+          <div class="tpl-chips">
+            <button type="button" class="chip-btn is-active" data-filter="all">Semua</button>
+            <button type="button" class="chip-btn" data-filter="unsent">Belum Dikirim</button>
+            <button type="button" class="chip-btn" data-filter="sent">Terkirim</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <input id="bulkSearchInput" class="input" style="min-height:40px;width:200px" type="search" placeholder="Cari nama tamu...">
+            <button id="exportCsvBtn" class="btn btn-outline btn-sm" type="button">Ekspor CSV</button>
+          </div>
+        </div>
+
+        <div id="guestListContainer" class="guest-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="config/wedding-config.js"></script>
+  <script src="data/sample-data.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/admin-app.js"></script>
+</body>
+</html>

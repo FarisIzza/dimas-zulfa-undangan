@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 320" fill="none">
+  <defs>
+    <linearGradient id="bgB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7F1EA"/>
+      <stop offset="100%" stop-color="#E7E2D8"/>
+    </linearGradient>
+    <clipPath id="clipB">
+      <path d="M10 310 V130 C10 63.7 63.7 10 130 10 C196.3 10 250 63.7 250 130 V310 Z"/>
+    </clipPath>
+  </defs>
+  <path d="M10 310 V130 C10 63.7 63.7 10 130 10 C196.3 10 250 63.7 250 130 V310 Z" fill="url(#bgB)"/>
+  <g clip-path="url(#clipB)">
+    <circle cx="130" cy="118" r="68" fill="#FAF8F5" opacity="0.72"/>
+    <path d="M44 282 C62 232 76 190 72 146" stroke="#B89B5E" stroke-width="1.1" opacity="0.5"/>
+    <path d="M216 282 C198 232 184 190 188 146" stroke="#B89B5E" stroke-width="1.1" opacity="0.5"/>
+    <path d="M64 320 C72 252 96 226 130 226 C164 226 188 252 196 320 Z" fill="#F9F6F0" stroke="#DDD4C4" stroke-width="1.2"/>
+    <path d="M84 320 C90 264 108 236 130 236 C152 236 170 264 176 320" stroke="#B89B5E" stroke-width="0.9" opacity="0.45"/>
+    <path d="M88 164 C88 128 106 112 130 112 C154 112 172 128 172 164 L184 248 C164 260 144 262 130 252 C116 262 96 260 76 248 Z" fill="#E6E1D5" stroke="#CFC6B4" stroke-width="1"/>
+    <ellipse cx="130" cy="166" rx="26" ry="33" fill="#EAD6C4"/>
+    <path d="M100 138 C114 116 146 116 160 138 C178 168 186 218 190 278" stroke="#FFFFFF" stroke-width="2" opacity="0.55"/>
+    <circle cx="152" cy="134" r="5" fill="#B89B5E" opacity="0.82"/>
+    <circle cx="160" cy="142" r="3.5" fill="#FAF8F5" stroke="#B89B5E" stroke-width="0.9"/>
+    <circle cx="144" cy="128" r="3" fill="#7D917E" opacity="0.85"/>
+    <text x="130" y="302" text-anchor="middle" fill="#6B6254" font-family="Georgia, serif" font-size="11" letter-spacing="3" opacity="0.9">Z • A • P</text>
+  </g>
+  <path d="M10 310 V130 C10 63.7 63.7 10 130 10 C196.3 10 250 63.7 250 130 V310 Z" stroke="#B89B5E" stroke-width="1.2"/>
+</svg>

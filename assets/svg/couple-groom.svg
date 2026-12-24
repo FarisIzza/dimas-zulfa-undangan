@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 320" fill="none">
+  <defs>
+    <linearGradient id="bgG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2EEE5"/>
+      <stop offset="100%" stop-color="#DFE6DC"/>
+    </linearGradient>
+    <clipPath id="clipG">
+      <path d="M10 310 V130 C10 63.7 63.7 10 130 10 C196.3 10 250 63.7 250 130 V310 Z"/>
+    </clipPath>
+  </defs>
+  <path d="M10 310 V130 C10 63.7 63.7 10 130 10 C196.3 10 250 63.7 250 130 V310 Z" fill="url(#bgG)"/>
+  <g clip-path="url(#clipG)">
+    <circle cx="130" cy="118" r="68" fill="#FAF8F5" opacity="0.65"/>
+    <path d="M40 278 C60 228 74 185 68 142" stroke="#5A705E" stroke-width="1.2" opacity="0.45"/>
+    <path d="M56 232 C38 222 35 206 43 198 C56 204 61 218 56 232 Z" fill="#6F8571" fill-opacity="0.32"/>
+    <path d="M220 278 C202 232 192 188 198 148" stroke="#5A705E" stroke-width="1.2" opacity="0.45"/>
+    <path d="M204 226 C222 216 226 200 218 192 C205 198 199 212 204 226 Z" fill="#6F8571" fill-opacity="0.3"/>
+    <path d="M62 320 C68 252 94 226 130 226 C166 226 192 252 198 320 Z" fill="#2F3E34"/>
+    <path d="M114 226 L130 264 L146 226 Z" fill="#FAF8F5"/>
+    <path d="M130 232 L124 252 L130 274 L136 252 Z" fill="#B89B5E" opacity="0.88"/>
+    <rect x="118" y="196" width="24" height="34" rx="12" fill="#D9C3AE"/>
+    <ellipse cx="130" cy="166" rx="31" ry="38" fill="#E3CEBA"/>
+    <path d="M98 164 C96 134 111 118 132 119 C153 120 165 135 162 162 C156 146 144 139 128 140 C114 141 104 149 98 164 Z" fill="#2A2C28"/>
+    <path d="M156 270 L170 264 L173 272 L159 276 Z" fill="#B89B5E" opacity="0.8"/>
+    <text x="130" y="302" text-anchor="middle" fill="#FAF8F5" font-family="Georgia, serif" font-size="11" letter-spacing="3" opacity="0.85">D • P • P</text>
+  </g>
+  <path d="M10 310 V130 C10 63.7 63.7 10 130 10 C196.3 10 250 63.7 250 130 V310 Z" stroke="#B89B5E" stroke-width="1.2"/>
+</svg>

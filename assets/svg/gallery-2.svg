@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 290" fill="none">
+  <defs>
+    <linearGradient id="g_gallery-2_svg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EFF2EC"/>
+      <stop offset="100%" stop-color="#D9E1D6"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="290" fill="url(#g_gallery-2_svg)"/>
+  <rect x="14" y="14" width="372" height="262" stroke="#B89B5E" stroke-width="0.9" opacity="0.55"/>
+
+  <path d="M88 232 V132 C88 76 138 38 200 38 C262 38 312 76 312 132 V232 Z" fill="#FAF8F5" stroke="#B89B5E" stroke-width="1.2"/>
+  <path d="M126 232 V146 C126 106 159 78 200 78 C241 78 274 106 274 146 V232" stroke="#2F3E34" stroke-width="1" opacity="0.35"/>
+  <line x1="200" y1="78" x2="200" y2="232" stroke="#B89B5E" stroke-width="0.9" opacity="0.5"/>
+  <line x1="126" y1="168" x2="274" y2="168" stroke="#B89B5E" stroke-width="0.9" opacity="0.4"/>
+  <path d="M88 232 H312" stroke="#2F3E34" stroke-width="1.2" opacity="0.4"/>
+  <text x="200" y="262" text-anchor="middle" fill="#2F3E34" font-family="Georgia, serif" font-size="12" letter-spacing="3">HERITAGE VENUE</text>
+
+</svg>

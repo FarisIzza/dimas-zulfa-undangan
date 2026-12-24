@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440" fill="none">
+  <defs>
+    <linearGradient id="skyWash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6F2E8"/>
+      <stop offset="65%" stop-color="#EBF0E9"/>
+      <stop offset="100%" stop-color="#E2E8DF"/>
+    </linearGradient>
+    <linearGradient id="goldLine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C8AE74"/>
+      <stop offset="50%" stop-color="#B89B5E"/>
+      <stop offset="100%" stop-color="#9A7E45"/>
+    </linearGradient>
+    <clipPath id="archClip">
+      <path d="M40 420 V170 C40 81.6 102.7 20 180 20 C257.3 20 320 81.6 320 170 V420 Z"/>
+    </clipPath>
+  </defs>
+  <path d="M40 420 V170 C40 81.6 102.7 20 180 20 C257.3 20 320 81.6 320 170 V420 Z" fill="url(#skyWash)"/>
+  <g clip-path="url(#archClip)">
+    <circle cx="180" cy="145" r="88" fill="#FAF8F5" opacity="0.65"/>
+    <path d="M0 355 Q95 315 180 342 T360 330 V440 H0 Z" fill="#D5DDD2" opacity="0.7"/>
+    <path d="M0 385 Q110 352 200 375 T360 368 V440 H0 Z" fill="#C4D0C0" opacity="0.8"/>
+    <!-- Heritage arch silhouette -->
+    <path d="M105 340 V250 C105 208 138 175 180 175 C222 175 255 208 255 250 V340" stroke="#B89B5E" stroke-width="1.2" opacity="0.45"/>
+    <path d="M135 340 V260 C135 232 155 210 180 210 C205 210 225 232 225 260 V340" stroke="#2F3E34" stroke-width="1" opacity="0.22"/>
+    <!-- Left botanical olive branch -->
+    <g stroke="#2F3E34" stroke-width="1.35" stroke-linecap="round" opacity="0.78">
+      <path d="M36 392 C66 340 88 282 88 214"/>
+      <path d="M62 346 C44 338 35 322 40 310 C55 314 66 328 62 346 Z" fill="#5A705E" fill-opacity="0.55"/>
+      <path d="M66 336 C86 325 102 325 108 336 C95 348 78 349 66 336 Z" fill="#7D917E" fill-opacity="0.45"/>
+      <path d="M77 298 C57 288 49 270 55 258 C71 264 81 280 77 298 Z" fill="#5A705E" fill-opacity="0.5"/>
+      <path d="M80 286 C100 274 114 274 120 285 C107 298 92 299 80 286 Z" fill="#7D917E" fill-opacity="0.42"/>
+      <path d="M86 248 C69 237 64 220 71 210 C84 217 91 232 86 248 Z" fill="#5A705E" fill-opacity="0.45"/>
+      <path d="M88 238 C104 226 116 226 121 236 C110 248 97 248 88 238 Z" fill="#8C9F8C" fill-opacity="0.45"/>
+    </g>
+    <!-- Right botanical olive branch -->
+    <g stroke="#2F3E34" stroke-width="1.35" stroke-linecap="round" opacity="0.72">
+      <path d="M324 396 C294 344 274 286 274 224"/>
+      <path d="M298 350 C316 340 325 324 319 312 C305 318 294 332 298 350 Z" fill="#5A705E" fill-opacity="0.5"/>
+      <path d="M294 338 C275 327 259 327 253 338 C266 350 282 351 294 338 Z" fill="#7D917E" fill-opacity="0.42"/>
+      <path d="M283 300 C302 290 310 272 304 261 C289 267 279 283 283 300 Z" fill="#5A705E" fill-opacity="0.45"/>
+      <path d="M280 288 C262 277 249 277 244 288 C256 300 270 300 280 288 Z" fill="#7D917E" fill-opacity="0.38"/>
+      <path d="M275 252 C291 241 296 225 289 216 C276 223 270 237 275 252 Z" fill="#8C9F8C" fill-opacity="0.48"/>
+    </g>
+    <!-- Subtle gold blossom dots -->
+    <circle cx="96" cy="202" r="3" fill="#B89B5E" opacity="0.7"/>
+    <circle cx="264" cy="212" r="2.6" fill="#B89B5E" opacity="0.65"/>
+    <circle cx="180" cy="64" r="2.5" fill="#B89B5E" opacity="0.8"/>
+    <path d="M168 64 H150 M192 64 H210" stroke="#B89B5E" stroke-width="0.9" opacity="0.65"/>
+  </g>
+  <!-- Double hairline arch frame -->
+  <path d="M40 420 V170 C40 81.6 102.7 20 180 20 C257.3 20 320 81.6 320 170 V420 Z" stroke="url(#goldLine)" stroke-width="1.5"/>
+  <path d="M50 412 V172 C50 90 108.2 31 180 31 C251.8 31 310 90 310 172 V412 Z" stroke="#B89B5E" stroke-width="0.75" opacity="0.65"/>
+</svg>
